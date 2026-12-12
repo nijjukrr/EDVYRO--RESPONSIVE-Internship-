@@ -15,14 +15,14 @@ export function getStipendCategory(internship) {
   }
 
   if (typeof stipend === "number") {
-    return stipend > 0 ? "paid" : "unpaid";
+    return Number.isFinite(stipend) ? (stipend > 0 ? "paid" : "unpaid") : "unspecified";
   }
 
   const normalized = String(stipend).trim().toLowerCase();
-  if (!normalized || normalized === "not specified" || normalized === "n/a") {
+  if (!normalized || ["not specified", "n/a", "na", "unknown", "-"].includes(normalized)) {
     return "unspecified";
   }
-  if (normalized === "unpaid" || normalized === "0" || normalized === "none") {
+  if (["unpaid", "0", "none", "no stipend", "volunteer"].includes(normalized)) {
     return "unpaid";
   }
   return "paid";
